@@ -1,0 +1,32 @@
+services:
+  emulator:
+    build:
+      context: .
+      dockerfile: docker/fp-m1-emulator/Dockerfile
+    container_name: fp-m1-emulator
+    volumes:
+      - ./src/fp-m1-emulator:/app
+      - ./src/common:/app/common
+    env_file:
+      - .env
+    ports:
+      - "${EMULATOR_PORT}:${EMULATOR_PORT}"
+    networks:
+      - paykit-net
+  driver:
+    build:
+      context: .
+      dockerfile: docker/driver/Dockerfile
+    container_name: driver
+    volumes:
+      - ./src/driver:/app
+      - ./src/common:/app/common
+    env_file:
+      - .env
+    depends_on:
+      - emulator
+    networks:
+      - paykit-net
+networks:
+  paykit-net:
+    driver: bridge

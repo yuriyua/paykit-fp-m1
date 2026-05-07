@@ -1,0 +1,12 @@
+{
+    "name": "paykit/fp-m1-emulator",
+    "description": "FP-Moldova M1 Fiscal Printer Emulator",
+    "autoload": {
+        "psr-4": {
+            "Paykit\\Common\\": "common/"
+        }
+    },
+    "require": {
+        "php": ">=8.2"
+    }
+}

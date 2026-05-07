@@ -1,0 +1,6 @@
+.env
+src/driver/vendor
+src/fp-m1-emulator/vendor
+src/driver/.phpunit.result.cache
+src/driver/composer.lock
+src/fp-m1-emulator/composer.lock
